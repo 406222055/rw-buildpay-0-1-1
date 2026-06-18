@@ -14,6 +14,11 @@ const els = {
   timeline: document.querySelector("#timeline"),
   toast: document.querySelector("#toast"),
   reloadBtn: document.querySelector("#reloadBtn"),
+  newProjectBtn: document.querySelector("#newProjectBtn"),
+  projectModal: document.querySelector("#projectModal"),
+  modalCloseBtn: document.querySelector("#modalCloseBtn"),
+  modalCancelBtn: document.querySelector("#modalCancelBtn"),
+  projectForm: document.querySelector("#projectForm"),
   progressForm: document.querySelector("#progressForm"),
   acceptanceForm: document.querySelector("#acceptanceForm"),
   reviewForm: document.querySelector("#reviewForm"),
@@ -210,6 +215,7 @@ function renderForms(project) {
 function render() {
   if (!state.data) return;
   const project = currentProject();
+  const user = currentUser();
   renderStats();
   renderUsers();
   renderProjectList();
@@ -217,6 +223,7 @@ function render() {
   renderFlow(project);
   renderTimeline(project);
   renderForms(project);
+  els.newProjectBtn.style.display = user?.role === "admin" ? "" : "none";
 }
 
 async function postAction(path, body) {
@@ -232,6 +239,26 @@ function formData(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
+function openModal() {
+  els.projectModal.classList.add("show");
+  els.projectForm.reset();
+}
+
+function closeModal() {
+  els.projectModal.classList.remove("show");
+}
+
+async function createProject(body) {
+  const payload = await request("/api/projects", {
+    method: "POST",
+    body: JSON.stringify(body)
+  });
+  state.data.projects = [payload.project, ...state.data.projects];
+  state.data.stats = payload.stats;
+  state.selectedProjectId = payload.project.id;
+  render();
+}
+
 function bindEvents() {
   els.roleSelect.addEventListener("change", event => {
     state.selectedUserId = event.target.value;
@@ -240,6 +267,28 @@ function bindEvents() {
 
   els.reloadBtn.addEventListener("click", () => {
     loadData(true).then(() => showToast("已刷新")).catch(error => showToast(error.message, "error"));
+  });
+
+  els.newProjectBtn.addEventListener("click", openModal);
+  els.modalCloseBtn.addEventListener("click", closeModal);
+  els.modalCancelBtn.addEventListener("click", closeModal);
+  els.projectModal.addEventListener("click", event => {
+    if (event.target === els.projectModal) closeModal();
+  });
+
+  els.projectForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const user = currentUser();
+    const body = formData(els.projectForm);
+    body.contractAmount = Number(body.contractAmount);
+    body.createdBy = user.name;
+    try {
+      await createProject(body);
+      closeModal();
+      showToast("项目创建成功");
+    } catch (error) {
+      showToast(error.message, "error");
+    }
   });
 
   els.projectList.addEventListener("click", event => {

@@ -32,6 +32,7 @@ function seedData() {
   const time = now();
   return {
     users: [
+      { id: "u-admin", name: "管系统", role: "admin", title: "系统管理员" },
       { id: "u-owner", name: "林业主", role: "owner", title: "建设单位项目经理" },
       { id: "u-contractor", name: "周承包", role: "contractor", title: "施工单位负责人" },
       { id: "u-supervisor", name: "许监理", role: "supervisor", title: "监理工程师" },
@@ -261,18 +262,93 @@ async function handleApi(req, res, pathname) {
     const totalPaid = store.projects.reduce((sum, item) => sum + item.paidAmount, 0);
     const pendingAcceptance = store.projects.filter(item => item.status === "acceptance_requested").length;
     const pendingSettlement = store.projects.filter(item => item.status === "settlement_requested").length;
+    const stats = {
+      projectCount: store.projects.length,
+      totalContract,
+      totalPaid,
+      pendingAcceptance,
+      pendingSettlement,
+      averageProgress: store.projects.length > 0
+        ? Math.round(store.projects.reduce((sum, item) => sum + item.progress, 0) / store.projects.length)
+        : 0
+    };
     sendJson(res, 200, {
       projects: store.projects.map(publicProject),
       users: store.users,
-      stats: {
+      stats
+    });
+    return;
+  }
+
+  if (req.method === "POST" && pathname === "/api/projects") {
+    try {
+      const body = await parseBody(req);
+      const name = requireText(body.name, "项目名称");
+      const code = requireText(body.code, "合同编号");
+      const contractAmount = requireNumber(body.contractAmount, "合同金额", 0, 9999999999.99);
+      const deadline = requireText(body.deadline, "截止日期");
+      const owner = requireText(body.owner, "建设单位");
+      const contractor = requireText(body.contractor, "施工单位");
+      const supervisor = requireText(body.supervisor, "监理单位");
+
+      const codeExists = store.projects.some(project => project.code === code);
+      if (codeExists) {
+        sendError(res, 409, `合同编号 "${code}" 已存在，请勿重复录入`);
+        return;
+      }
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
+        throw new Error("截止日期格式不正确，应为 YYYY-MM-DD");
+      }
+
+      const time = now();
+      const project = {
+        id: makeId("p"),
+        code,
+        name,
+        owner,
+        contractor,
+        supervisor,
+        contractAmount,
+        paidAmount: 0,
+        settlementAmount: 0,
+        progress: 0,
+        stage: "项目启动",
+        status: "in_progress",
+        statusText: "施工中",
+        riskLevel: "低",
+        deadline,
+        updatedAt: time,
+        progressReports: [],
+        acceptanceRequests: [],
+        settlementRequests: [],
+        events: [
+          { id: makeId("e"), type: "立项", actor: body.createdBy || "系统管理员", message: "项目已创建，进入施工进度跟踪。", createdAt: time }
+        ]
+      };
+
+      store.projects.unshift(project);
+      writeStore(store);
+
+      const totalContract = store.projects.reduce((sum, item) => sum + item.contractAmount, 0);
+      const totalPaid = store.projects.reduce((sum, item) => sum + item.paidAmount, 0);
+      const pendingAcceptance = store.projects.filter(item => item.status === "acceptance_requested").length;
+      const pendingSettlement = store.projects.filter(item => item.status === "settlement_requested").length;
+      const stats = {
         projectCount: store.projects.length,
         totalContract,
         totalPaid,
         pendingAcceptance,
         pendingSettlement,
-        averageProgress: Math.round(store.projects.reduce((sum, item) => sum + item.progress, 0) / store.projects.length)
-      }
-    });
+        averageProgress: store.projects.length > 0
+          ? Math.round(store.projects.reduce((sum, item) => sum + item.progress, 0) / store.projects.length)
+          : 0
+      };
+
+      sendJson(res, 201, { project: publicProject(project), stats });
+    } catch (error) {
+      sendError(res, 400, error.message);
+    }
     return;
   }
 

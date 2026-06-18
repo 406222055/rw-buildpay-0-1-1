@@ -1,6 +1,12 @@
 {
   "users": [
     {
+      "id": "u-admin",
+      "name": "管系统",
+      "role": "admin",
+      "title": "系统管理员"
+    },
+    {
       "id": "u-owner",
       "name": "林业主",
       "role": "owner",
@@ -27,6 +33,66 @@
   ],
   "projects": [
     {
+      "id": "p-72db8414",
+      "code": "GC-SPORT-001",
+      "name": "体育中心改扩建项目",
+      "owner": "市体育局",
+      "contractor": "建工集团",
+      "supervisor": "华理监理",
+      "contractAmount": 5200000,
+      "paidAmount": 0,
+      "settlementAmount": 0,
+      "progress": 0,
+      "stage": "项目启动",
+      "status": "in_progress",
+      "statusText": "施工中",
+      "riskLevel": "低",
+      "deadline": "2027-12-31",
+      "updatedAt": "2026-06-18T01:51:19.361Z",
+      "progressReports": [],
+      "acceptanceRequests": [],
+      "settlementRequests": [],
+      "events": [
+        {
+          "id": "e-15c20f48",
+          "type": "立项",
+          "actor": "管系统",
+          "message": "项目已创建，进入施工进度跟踪。",
+          "createdAt": "2026-06-18T01:51:19.361Z"
+        }
+      ]
+    },
+    {
+      "id": "p-440794a9",
+      "code": "GC-TEST-001",
+      "name": "测试新建项目",
+      "owner": "测试建设单位",
+      "contractor": "测试施工单位",
+      "supervisor": "测试监理单位",
+      "contractAmount": 500000,
+      "paidAmount": 0,
+      "settlementAmount": 0,
+      "progress": 0,
+      "stage": "项目启动",
+      "status": "in_progress",
+      "statusText": "施工中",
+      "riskLevel": "低",
+      "deadline": "2026-12-31",
+      "updatedAt": "2026-06-18T01:42:03.720Z",
+      "progressReports": [],
+      "acceptanceRequests": [],
+      "settlementRequests": [],
+      "events": [
+        {
+          "id": "e-195571e8",
+          "type": "立项",
+          "actor": "管系统",
+          "message": "项目已创建，进入施工进度跟踪。",
+          "createdAt": "2026-06-18T01:42:03.720Z"
+        }
+      ]
+    },
+    {
       "id": "p-river",
       "code": "GC-2026-017",
       "name": "河岸步道改造工程",
@@ -42,7 +108,7 @@
       "statusText": "施工中",
       "riskLevel": "中",
       "deadline": "2026-07-22",
-      "updatedAt": "2026-06-18T01:27:47.345Z",
+      "updatedAt": "2026-06-18T01:40:31.719Z",
       "progressReports": [
         {
           "id": "r-seed-1",
@@ -51,18 +117,18 @@
           "summary": "主路基层完成，亲水平台钢构安装完成 70%。",
           "blockers": "夜间噪声审批未批复，西侧铺装班组暂缓进场。",
           "reporter": "周承包",
-          "createdAt": "2026-06-18T01:27:47.345Z"
+          "createdAt": "2026-06-18T01:40:31.719Z"
         }
       ],
       "acceptanceRequests": [],
       "settlementRequests": [],
       "events": [
         {
-          "id": "e-b3c7b291",
+          "id": "e-386cdd80",
           "type": "立项",
           "actor": "系统",
           "message": "项目已进入施工进度跟踪。",
-          "createdAt": "2026-06-18T01:27:47.345Z"
+          "createdAt": "2026-06-18T01:40:31.719Z"
         }
       ]
     },
@@ -82,7 +148,7 @@
       "statusText": "待验收",
       "riskLevel": "低",
       "deadline": "2026-06-29",
-      "updatedAt": "2026-06-18T01:27:47.345Z",
+      "updatedAt": "2026-06-18T01:40:31.719Z",
       "progressReports": [
         {
           "id": "r-seed-2",
@@ -91,7 +157,7 @@
           "summary": "屋面防水、墙面修补和电路整理均已完成。",
           "blockers": "等待建设单位组织联合验收。",
           "reporter": "周承包",
-          "createdAt": "2026-06-18T01:27:47.345Z"
+          "createdAt": "2026-06-18T01:40:31.719Z"
         }
       ],
       "acceptanceRequests": [
@@ -102,7 +168,7 @@
           "status": "pending",
           "statusText": "待验收",
           "requestedBy": "周承包",
-          "requestedAt": "2026-06-18T01:27:47.345Z",
+          "requestedAt": "2026-06-18T01:40:31.719Z",
           "reviewedBy": "",
           "reviewedAt": "",
           "comment": ""
@@ -111,11 +177,11 @@
       "settlementRequests": [],
       "events": [
         {
-          "id": "e-afcd143a",
+          "id": "e-15235cb8",
           "type": "验收申请",
           "actor": "周承包",
           "message": "提交教学楼二至四层修缮工程验收。",
-          "createdAt": "2026-06-18T01:27:47.345Z"
+          "createdAt": "2026-06-18T01:40:31.719Z"
         }
       ]
     }

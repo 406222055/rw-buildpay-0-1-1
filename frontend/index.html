@@ -42,7 +42,10 @@
           <div class="project-list">
             <div class="section-head">
               <h2>项目</h2>
-              <button id="reloadBtn" type="button" title="刷新数据">刷新</button>
+              <div style="display: flex; gap: 8px;">
+                <button id="newProjectBtn" type="button" class="primary-btn">新建项目</button>
+                <button id="reloadBtn" type="button" title="刷新数据">刷新</button>
+              </div>
             </div>
             <div id="projectList"></div>
           </div>
@@ -127,6 +130,30 @@
           </div>
         </section>
       </main>
+    </div>
+
+    <div class="modal" id="projectModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>新建项目</h2>
+          <button type="button" class="modal-close" id="modalCloseBtn">&times;</button>
+        </div>
+        <form class="modal-body" id="projectForm">
+          <label>项目名称<input name="name" required placeholder="例如：河岸步道改造工程" /></label>
+          <label>合同编号<input name="code" required placeholder="例如：GC-2026-017" /></label>
+          <label>合同金额（元）<input name="contractAmount" type="number" min="0" step="0.01" required placeholder="例如：1280000" /></label>
+          <label>截止日期<input name="deadline" type="date" required /></label>
+          <div class="form-row">
+            <label>建设单位<input name="owner" required placeholder="例如：东城建设办" /></label>
+            <label>施工单位<input name="contractor" required placeholder="例如：启明市政" /></label>
+          </div>
+          <label>监理单位<input name="supervisor" required placeholder="例如：正衡监理" /></label>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="modalCancelBtn">取消</button>
+            <button type="submit" class="btn-primary">创建项目</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <div class="toast" id="toast"></div>
